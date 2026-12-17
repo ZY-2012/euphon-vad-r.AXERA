@@ -1,0 +1,2 @@
+numpy
+# pyaxengine (provides `axengine`) is preinstalled on the AX650 board.

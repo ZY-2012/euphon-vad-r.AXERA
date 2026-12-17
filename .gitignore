@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+model_convert/build/
+model_convert/__pycache__/
+release/
+.DS_Store

@@ -1,0 +1,209 @@
+{
+ "user": "../samples/conversation_user.wav",
+ "agent": "../samples/conversation_agent.wav",
+ "vad": {
+  "cos": 0.9998132012014871,
+  "mae": 0.0053678192509262965,
+  "max_abs": 0.13483983278274536,
+  "snr_db": 34.27623951803244,
+  "corr": 0.999576811600981
+ },
+ "eot": {
+  "cos": 0.9998301456122127,
+  "mae": 0.010046740290045948,
+  "max_abs": 0.06871175765991211,
+  "snr_db": 33.84512756934353,
+  "corr": 0.9980810920343808
+ },
+ "backchannel": {
+  "cos": 0.9604581979264137,
+  "mae": 0.022634941076300055,
+  "max_abs": 0.4949291944503784,
+  "snr_db": 10.1486191954282,
+  "corr": 0.8861900474255204
+ },
+ "concept": {
+  "cos": 0.9985840092158756,
+  "mae": 0.005974032301826107,
+  "max_abs": 0.10340219736099243,
+  "snr_db": 25.422915128585565,
+  "corr": 0.99721784755284
+ },
+ "intensity": {
+  "cos": 0.9999057257196332,
+  "mae": 0.0044778319884268385,
+  "max_abs": 0.034367144107818604,
+  "snr_db": 37.008011120544566,
+  "corr": 0.9976667769573682
+ },
+ "tone": {
+  "cos": 0.999562481243899,
+  "mae": 0.007187236154994283,
+  "max_abs": 0.05518794059753418,
+  "snr_db": 30.580011731863475,
+  "corr": 0.9919282810232551
+ },
+ "barge_in": {
+  "cos": 0.999174420465874,
+  "mae": 0.017772334937156818,
+  "max_abs": 0.13456791639328003,
+  "snr_db": 27.822147258392253,
+  "corr": 0.9954740750706205
+ },
+ "para": {
+  "cos": 0.9328426655189146,
+  "mae": 0.0008829772863558619,
+  "max_abs": 0.2830321043729782,
+  "snr_db": 6.909090269806319,
+  "corr": 0.9306331788082981
+ },
+ "speech_rate": {
+  "cos": 0.9995548339038176,
+  "mae": 0.014525303888823738,
+  "max_abs": 0.07379943132400513,
+  "snr_db": 29.809802831947962,
+  "corr": 0.9930228480452156
+ },
+ "vap": {
+  "cos": 0.9990430899017166,
+  "mae": 0.010357767867006448,
+  "max_abs": 0.29148318618535995,
+  "snr_db": 27.12436445815633,
+  "corr": 0.9976240092281514
+ },
+ "decision_agreement": {
+  "vad": 1.0,
+  "eot": 0.9806678383128296,
+  "backchannel": 0.9648506151142355,
+  "barge_in": 0.9876977152899824,
+  "para": 1.0,
+  "concept_argmax": 0.9191564147627417
+ },
+ "events_host": [
+  {
+   "t": 0.5,
+   "type": "speech_start",
+   "onset": 0.44
+  },
+  {
+   "t": 1.22,
+   "type": "backchannel",
+   "concept": "continuer",
+   "probability": 0.872
+  },
+  {
+   "t": 2.02,
+   "type": "speech_end",
+   "offset": 1.86
+  },
+  {
+   "t": 2.06,
+   "type": "end_of_turn",
+   "probability": 0.998,
+   "reason": "model"
+  },
+  {
+   "t": 3.5,
+   "type": "speech_start",
+   "onset": 3.44
+  },
+  {
+   "t": 3.68,
+   "type": "barge_in",
+   "onset": 3.44
+  },
+  {
+   "t": 7.0,
+   "type": "speech_end",
+   "offset": 6.84
+  },
+  {
+   "t": 7.04,
+   "type": "end_of_turn",
+   "probability": 0.986,
+   "reason": "model"
+  },
+  {
+   "t": 8.7,
+   "type": "speech_start",
+   "onset": 8.64
+  },
+  {
+   "t": 9.94,
+   "type": "speech_end",
+   "offset": 9.78
+  },
+  {
+   "t": 9.98,
+   "type": "end_of_turn",
+   "probability": 0.999,
+   "reason": "model"
+  },
+  {
+   "t": 10.68,
+   "type": "filler",
+   "concept": "thinking"
+  }
+ ],
+ "events_board": [
+  {
+   "t": 0.5,
+   "type": "speech_start",
+   "onset": 0.44
+  },
+  {
+   "t": 2.02,
+   "type": "speech_end",
+   "offset": 1.86
+  },
+  {
+   "t": 2.06,
+   "type": "end_of_turn",
+   "probability": 0.997,
+   "reason": "model"
+  },
+  {
+   "t": 3.5,
+   "type": "speech_start",
+   "onset": 3.44
+  },
+  {
+   "t": 3.68,
+   "type": "barge_in",
+   "onset": 3.44
+  },
+  {
+   "t": 7.0,
+   "type": "speech_end",
+   "offset": 6.84
+  },
+  {
+   "t": 7.04,
+   "type": "end_of_turn",
+   "probability": 0.983,
+   "reason": "model"
+  },
+  {
+   "t": 8.7,
+   "type": "speech_start",
+   "onset": 8.64
+  },
+  {
+   "t": 9.94,
+   "type": "speech_end",
+   "offset": 9.78
+  },
+  {
+   "t": 9.98,
+   "type": "end_of_turn",
+   "probability": 0.998,
+   "reason": "model"
+  },
+  {
+   "t": 10.68,
+   "type": "filler",
+   "concept": "thinking"
+  }
+ ],
+ "events_exact_match": false
+}

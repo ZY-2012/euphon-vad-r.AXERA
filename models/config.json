@@ -1,0 +1,30 @@
+{
+ "model_type": "euphon-vad-r",
+ "version": "1.0.0",
+ "sample_rate": 16000,
+ "frame_ms": 20,
+ "parameters": 6519132,
+ "checkpoint_step": 68365,
+ "inputs": [
+  "user_chunk",
+  "agent_chunk"
+ ],
+ "files": {
+  "int8": {
+   "path": "euphon-vad-r-int8.onnx",
+   "sha256": "d10ac2a9e676725d0334221281f71342e58110c2f06305013fbf58d2ef8fb7c9",
+   "bytes": 9897985
+  },
+  "fp32": {
+   "path": "euphon-vad-r.onnx",
+   "sha256": "3d1d47e95965e3fec192f791d8352b75e4124f2d9f2ac579d2fd41cb86817773",
+   "bytes": 29205333
+  }
+ },
+ "thresholds": {
+  "eot_threshold": 0.57,
+  "eot_min_silence_ms": 200,
+  "barge_threshold": 0.7
+ },
+ "runtime": "pip install git+https://huggingface.co/tetiai/euphon-vad-r"
+}

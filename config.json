@@ -1,0 +1,40 @@
+{
+ "model_type": "euphon-vad-r",
+ "version": "1.0.0",
+ "sample_rate": 16000,
+ "frame_ms": 20,
+ "parameters": 6519132,
+ "checkpoint_step": 68365,
+ "inputs": [
+  "user_chunk",
+  "agent_chunk"
+ ],
+ "files": {
+  "axmodel": {
+   "path": "models/euphon-vad-r.axmodel",
+   "sha256": "9988e3b3ec38bddbab8c8167562f8d011aa0ba528ad9a49e18e7bcaeba5520cd",
+   "bytes": 15903513
+  },
+  "fp32_onnx": {
+   "path": "model_convert/origin/euphon-vad-r.onnx",
+   "sha256": "3d1d47e95965e3fec192f791d8352b75e4124f2d9f2ac579d2fd41cb86817773",
+   "bytes": 29205333
+  }
+ },
+ "thresholds": {
+  "eot_threshold": 0.57,
+  "eot_min_silence_ms": 200,
+  "barge_threshold": 0.7
+ },
+ "axera": {
+  "target_hardware": "AX650",
+  "npu_mode": "NPU1",
+  "runtime": "python/euphon_vadr_ax (numpy + pyaxengine)",
+  "compile": "Pulsar2 8.0, U16 act / S8 weight / U16 out, MinMax + SmoothQuant, frontend FP32, compiler.check=0",
+  "measured": {
+   "per_frame_ms": 8.8,
+   "rtf": 0.44,
+   "board": "root@10.126.29.50"
+  }
+ }
+}
