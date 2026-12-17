@@ -102,13 +102,16 @@ bash run_ax650.sh samples/input_user.wav --bench 10 --summary --python
 <a id="results"></a>
 ## 结果
 
-板端实测事件（AX650N，未做仿真）；相对 FP32 主输出 cosine ≥ 0.988。
+板端实测（AX650N，未做仿真）。相对 FP32 ONNX：主输出 cosine ≥ 0.988（用户单独场景 0.998–0.999），事件时刻一致。
 
-| 场景 | 输入 | Agent 输入 | 事件 |
+![conversation timeline](samples/conversation_timeline.png)
+
+| 用例 | 场景 | 输入音频 | 板端输出（事件 / 说明） |
 |---|---|---|---|
-| user_only | [▶](samples/input_user.wav) | — | `speech_start(0.66s)` → `speech_end(3.32s)` → `end_of_turn(3.36s)` |
-| agent_only | [▶](samples/silence_6s.wav) | [▶](samples/input_agent.wav) | 无事件 |
-| conversation | [▶](samples/conversation_user.wav) | [▶](samples/conversation_agent.wav) | `speech_start/end` ×3、`end_of_turn` ×3、`barge_in(3.68s)`、`filler(10.68s)` |
+| 用户说话结束 | 用户 3.5 s 语音后静音，agent 静音 | [▶](samples/input_user.wav) | `speech_start(0.66s)` → `speech_end(3.32s)` → `end_of_turn(3.36s, p=0.985)`；判定用户说完一轮 |
+| 仅 agent 播放 | 用户静音 6 s，agent 持续说话 | [▶](samples/silence_6s.wav) / [▶](samples/input_agent.wav) | 无事件；不把 agent 声音误判为用户说话 |
+| 双工对话 | 用户说话、agent 插话、用户打断、回答延迟 | [▶](samples/conversation_user.wav) / [▶](samples/conversation_agent.wav) | `speech_start/end` ×3；`end_of_turn` ×3；`barge_in(3.68s)`（用户打断 agent）；`filler(10.68s)`（等待回答超 700 ms） |
+
 
 <a id="speed"></a>
 ## 推理速度
