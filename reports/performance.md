@@ -35,3 +35,13 @@
 对比：直接用 `axengine.InferenceSession.run()` 每帧会为 54 个输出创建 numpy 拷贝、逐张量 cache 操作，实测 ~20 ms/帧（RTF 1.03）；自研直接 I/O buffer 引擎与标准 `session.run` 输出逐帧完全一致（max diff 0）。
 
 20 ms 帧周期余量约 11 ms，满足实时流式（50 帧/秒）；Python SDK 即可实时运行。
+
+## C++ SDK（`bin/euphon_ax650`）
+
+| 场景 | 音频 | 帧数 | 每帧 | RTF |
+|---|---:|---:|---:|---:|
+| `samples/input_user.wav` | 3.54 s | 177 | 7.78 ms | 0.389 |
+| `samples/input_agent.wav` | 6.00 s | 300 | 7.81 ms | 0.391 |
+| `conversation` | 11.38 s | 569 | 8.04 ms | 0.402 |
+
+C++（g++ 9.2 aarch64，`-O3`，`-mcpu=cortex-a55`）直接使用 `ax_engine`/`ax_sys` 与预分配 I/O buffer，事件输出与 Python SDK 完全一致；交叉编译脚本 `cpp/build_ax650.sh`。

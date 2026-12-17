@@ -36,3 +36,5 @@ cd model_convert
 python3 eval_board.py --user ../samples/input_user.wav \
     --dump ../reports/board.npz --events ../reports/board.json
 ```
+
+6. C++ 运行时：`bin/euphon_ax650` 在板端跑通 3 个场景，事件与 Python SDK 一致；`input_user` 7.78 ms/帧 RTF 0.389、`conversation` 8.04 ms/帧 RTF 0.402。
