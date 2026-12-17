@@ -72,3 +72,7 @@
 
 - 关键输出概率 cosine ≥ 0.998（user_only）/ ≥ 0.988（conversation 主输出），绝对误差 MAE ≤ 0.026；事件时刻/顺序与 FP32 一致（仅极边界 backchannel 阈值抖动）。
 - 无量化溢出/NaN，U16 状态回灌 569 帧无漂移发散。
+
+## NPU3 / NPU1
+
+默认 NPU3 模型（`models/euphon-vad-r.axmodel`）与 NPU1 模型（`models/euphon-vad-r_npu1.axmodel`）输出精度一致：user_only 关键输出 cosine ≥ 0.9987，conversation 关键输出 cosine ≥ 0.999，事件与上表一致。

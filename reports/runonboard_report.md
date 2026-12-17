@@ -4,8 +4,8 @@
 - 挂载：板端 `/root/huyuan/183_workspace` = 宿主 `/ai_data/AX615/hy/workspace`（NFS，10.122.86.183）
 - 板端工程路径：`/root/huyuan/183_workspace/TTS_Train/vad_quant/euphon-vad-r.AXERA`
 - 运行时：板端 Python 3.10 + `numpy` + `pyaxengine`（`AxEngineExecutionProvider`）
-- 编译：Magnetar Pulsar2 8.0 独立包，AX650 / NPU1，`compiler.check=0`，**未做仿真**
-- 模型：单 NPU subgraph，15.17 MiB，无 ONNX/CPU fallback（Python SDK 仅依赖 numpy + pyaxengine）
+- 编译：Magnetar Pulsar2 8.0 独立包，AX650 / NPU3（默认）与 NPU1，`compiler.check=0`，**未做仿真**
+- 模型：单 NPU subgraph；默认 NPU3 `models/euphon-vad-r.axmodel`（15.50 MiB），NPU1 `models/euphon-vad-r_npu1.axmodel`（15.17 MiB）；无 ONNX/CPU fallback（C++ / Python 均端到端 NPU）
 
 ## 验证项
 
@@ -38,3 +38,5 @@ python3 eval_board.py --user ../samples/input_user.wav \
 ```
 
 6. C++ 运行时：`bin/euphon_ax650` 在板端跑通 3 个场景，事件与 Python SDK 一致；`input_user` 7.78 ms/帧 RTF 0.389、`conversation` 8.04 ms/帧 RTF 0.402。
+
+7. 默认 NPU3 模型精度与 NPU1 一致；速度：C++ 6.83–7.07 ms/帧（RTF 0.342–0.354），Python 7.78–7.86 ms/帧（RTF 0.389–0.393）。

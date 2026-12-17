@@ -1,10 +1,10 @@
 # euphon-vad-r.AXERA
 
-**AX650N 流式 VAD / 轮次检测 / barge-in / 附和检测，20 ms 帧，C++ RTF 0.40，Python RTF 0.44。**
+**流式 VAD / 轮次检测 / barge-in / 附和检测，20 ms 帧，C++ RTF 0.35，Python RTF 0.39。**
 
-![RTF](https://img.shields.io/badge/RTF-0.40%20cpp-brightgreen)
+![RTF](https://img.shields.io/badge/RTF-0.35%20cpp-brightgreen)
 ![Cos](https://img.shields.io/badge/cos%20vs%20FP32-%E2%89%A50.998-blue)
-![Size](https://img.shields.io/badge/axmodel-15.17%20MiB-green)
+![Size](https://img.shields.io/badge/axmodel-15.50%20MiB-green)
 ![NPU](https://img.shields.io/badge/NPU-AX650N-orange)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 
@@ -56,7 +56,8 @@ For those who are interested in model conversion, you can try to export axmodel 
 ```text
 euphon-vad-r.AXERA/
 ├── bin/euphon_ax650             # C++ 推理
-├── models/euphon-vad-r.axmodel  # AX650 / NPU1 编译产物（15.17 MiB）
+├── models/euphon-vad-r.axmodel  # NPU3 默认模型（15.50 MiB）
+├── models/euphon-vad-r_npu1.axmodel # NPU1 模型（15.17 MiB）
 ├── models/config.json           # 判定阈值 / 模型元信息
 ├── python/euphon_vadr_ax/       # Python SDK（numpy + pyaxengine）
 ├── python/demo.py               # CLI 示例
@@ -86,7 +87,7 @@ pip install -r python/requirements.txt
 <a id="quickstart"></a>
 ## 快速开始
 
-- 输入：16 kHz WAV（`user.wav`，可选 `--agent agent.wav`）；输出：事件 JSON lines。
+- 输入：16 kHz WAV（`user.wav`，可选 `--agent agent.wav`）；输出：事件 JSON lines。默认 NPU3 模型，`--npu1` 切换 NPU1。
 - 步骤：
   1. **（可选）** `bash setup.sh`：检查模型、二进制与依赖。
   2. **C++ 推理（默认，无需 Python 环境）**：`bash run_ax650.sh <user.wav> [--agent agent.wav]`。
@@ -97,12 +98,13 @@ bash setup.sh
 bash run_ax650.sh samples/input_user.wav --summary
 bash run_ax650.sh samples/conversation_user.wav --agent samples/conversation_agent.wav --summary
 bash run_ax650.sh samples/input_user.wav --bench 10 --summary --python
+bash run_ax650.sh samples/input_user.wav --npu1 --summary   # NPU1 模型
 ```
 
 <a id="results"></a>
 ## 结果
 
-板端实测（AX650N，未做仿真）。相对 FP32 ONNX：主输出 cosine ≥ 0.988（用户单独场景 0.998–0.999），事件时刻一致。
+板端实测（未做仿真）。NPU3 / NPU1 精度一致；相对 FP32 ONNX 主输出 cosine ≥ 0.988（用户单独场景 0.998–0.999），事件时刻一致。
 
 ![conversation timeline](samples/conversation_timeline.png)
 
@@ -118,11 +120,11 @@ bash run_ax650.sh samples/input_user.wav --bench 10 --summary --python
 
 AX650N 板端实测；RTF = 耗时 / 音频时长。
 
-| 场景 | 音频 | 模型大小 | C++ 每帧 | C++ RTF | Python 每帧 | Python RTF |
+| 场景 | 音频 | 模型大小 (NPU3/NPU1) | C++ NPU3 每帧 (RTF) | C++ NPU1 每帧 (RTF) | Python NPU3 每帧 (RTF) | Python NPU1 每帧 (RTF) |
 |---|---:|---:|---:|---:|---:|---:|
-| `input_user.wav` | 3.54 s | 15.17 MiB | 7.78 ms | 0.389 | 8.98 ms | 0.449 |
-| `input_agent.wav` | 6.00 s | 15.17 MiB | 7.81 ms | 0.391 | 8.86 ms | 0.443 |
-| `conversation` | 11.38 s | 15.17 MiB | 8.04 ms | 0.402 | 8.84 ms | 0.442 |
+| `input_user.wav` | 3.54 s | 15.50 / 15.17 MiB | 6.83 ms (0.342) | 7.88 ms (0.394) | 7.86 ms (0.393) | 8.81 ms (0.441) |
+| `input_agent.wav` | 6.00 s | 15.50 / 15.17 MiB | 7.07 ms (0.354) | 7.91 ms (0.396) | 7.78 ms (0.389) | 8.86 ms (0.443) |
+| `conversation` | 11.38 s | 15.50 / 15.17 MiB | 6.92 ms (0.346) | 7.54 ms (0.377) | 7.79 ms (0.389) | 8.80 ms (0.440) |
 
 <a id="refs"></a>
 ## 参考

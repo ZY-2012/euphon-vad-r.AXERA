@@ -10,8 +10,13 @@
   "agent_chunk"
  ],
  "files": {
-  "axmodel": {
+  "axmodel_npu3_default": {
    "path": "models/euphon-vad-r.axmodel",
+   "sha256": "ecdd395dc79b4dfd4d9cde19d7f4125974984982725cecfba2dd73a74cf62599",
+   "bytes": 16254845
+  },
+  "axmodel_npu1": {
+   "path": "models/euphon-vad-r_npu1.axmodel",
    "sha256": "9988e3b3ec38bddbab8c8167562f8d011aa0ba528ad9a49e18e7bcaeba5520cd",
    "bytes": 15903513
   },
@@ -28,12 +33,14 @@
  },
  "axera": {
   "target_hardware": "AX650",
-  "npu_mode": "NPU1",
-  "runtime": "python/euphon_vadr_ax (numpy + pyaxengine)",
+  "npu_mode": "NPU3",
+  "runtime": "bin/euphon_ax650 (C++) / python/euphon_vadr_ax (numpy + pyaxengine)",
   "compile": "Pulsar2 8.0, U16 act / S8 weight / U16 out, MinMax + SmoothQuant, frontend FP32, compiler.check=0",
   "measured": {
-   "per_frame_ms": 8.8,
-   "rtf": 0.44,
+   "cpp_per_frame_ms": 6.92,
+   "cpp_rtf": 0.346,
+   "python_per_frame_ms": 7.79,
+   "python_rtf": 0.389,
    "board": "root@10.126.29.50"
   }
  }
